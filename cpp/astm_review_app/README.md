@@ -17,8 +17,22 @@ Reflect-H/L/M. Bleeding is reported in ft², Edge and Reflect in ft. Potholes ar
 5.5 ft²) and `Pothole-H` (5.5 ft² and over), taken from each pothole polygon's own area.
 
 For the display modes and shortcuts, see the in-app help (Help › Keyboard Shortcuts, F11).
-The **D** (Distance) tool measures between two clicked points in feet and inches (100 px = 1 ft). It changes no labels
-and works in every view; right-click or Esc clears it.
+The project [README](../../README.md) lists all the features. These are the most recent ones:
+
+- **Distance** (D): click two points to measure between them in feet and inches (100 px = 1 ft). It
+  changes no labels and works in every view. Right-click or Esc clears it.
+- **Merge** (toolbar, right of Restore AI): joins the selected polygons that have the same class and
+  overlap, including through a chain (A–B and B–C). The rest of the selection is left as it is. A merge
+  is one undo step.
+- **Hide Selected (Shift+H) / Show Hidden (Ctrl+Shift+H)**, and a 👁 button on each row of the distress
+  list: hide single polygons on the current frame so that a large one, such as Weather-M, no longer
+  blocks selecting the distresses under it. View only: labels, quantities and exports do not change.
+  Select All and Polygon Delete skip hidden polygons, and the hidden set is cleared when another frame
+  loads.
+- **Update Prediction Images** asks for **Reviewed only** or **All frames**. All frames redraws each
+  `res_*.jpg` overlay from the reviewed labels if the frame has them, otherwise from the AI labels, so the
+  overlays match the labels again. Frames without an AI label file (`labels/<stem>.txt`) are skipped and
+  listed. The report counts the images drawn from each label source.
 
 ## SAM: models and devices
 

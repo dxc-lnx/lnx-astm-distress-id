@@ -41,6 +41,23 @@ restarting. The name is stored with every review, and the **User** column of the
 who last added or changed each polygon (first 4 letters; `AI` = not changed). Then use
 *File › Open* to pick a `Results_<date>` folder, or a folder that contains several of them.
 
+### New in this version
+
+- **Hide single polygons (view only):** select polygons and press **Shift+H** to hide them on the current
+  frame, for example a large Weather-M that covers the distresses you want to click. **Ctrl+Shift+H**
+  shows them again; so does the 👁 button on each row of the *Distresses* panel. Nothing is deleted:
+  labels, quantities and exports do not change. Select All and Polygon Delete skip hidden polygons, and
+  every polygon shows again when you change frames.
+- ***File › Update Prediction Images*** asks for **Reviewed only** or **All frames**. All frames redraws
+  every `res_*.jpg` overlay from the reviewed labels, or the AI labels when a frame has none, so the
+  overlays match the labels again. Frames with no AI label file are skipped and listed at the end.
+- **Merge** (toolbar, right of *Restore AI*): select polygons of the same class that overlap
+  (Ctrl+click adds to the selection) and click *Merge* to join them into one. One merge is one undo step.
+- **Distance (D):** click two points to measure between them in feet and inches (100 px = 1 ft).
+  Right-click or Esc clears it. It changes no labels.
+
+*Help › Keyboard Shortcuts* (F11) lists every shortcut.
+
 ### Check that SAM works
 
 1. Open a Results folder, press **M** (SAM tool), and click on a distress.
@@ -213,7 +230,6 @@ repository on the Windows PC. To create them again instead, see "SAM: models and
 ### 3. Build
 
 In the *x64 Native Tools Command Prompt for VS 2022*:
-The build date is fixed when cmake configures, so run cmake --preset windows again before building each package you hand out. Otherwise a rebuild keeps the old date. The guide's rebuild section now includes this step.
 ```bat
 cd lnx-astm-distress-id\cpp\astm_review_app
 powershell -ExecutionPolicy Bypass -File tools\fetch_windows_deps.ps1

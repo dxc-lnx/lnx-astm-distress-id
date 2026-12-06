@@ -63,6 +63,23 @@ Keyboard shortcuts that use **Ctrl** on Windows use **⌘ Command** on a Mac. Th
 | Full screen | ⌃⌘F, or F12 |
 | F1–F3 (display modes), F9 (QA), F10–F12 (window), F11 (all shortcuts) | hold **fn** and press the key. To use F-keys without fn, turn on *System Settings › Keyboard › Keyboard Shortcuts… › Function Keys › Use F1, F2, etc. keys as standard function keys* |
 
+### New in this version
+
+- **Hide single polygons (view only):** select polygons and press **Shift+H** to hide them on the current
+  frame, for example a large Weather-M that covers the distresses you want to click. **⌘⇧H (Command+Shift+H)**
+  shows them again; so does the 👁 button on each row of the *Distresses* panel. Nothing is deleted:
+  labels, quantities and exports do not change. Select All and Polygon Delete skip hidden polygons, and
+  every polygon shows again when you change frames.
+- ***File › Update Prediction Images*** asks for **Reviewed only** or **All frames**. All frames redraws
+  every `res_*.jpg` overlay from the reviewed labels, or the AI labels when a frame has none, so the
+  overlays match the labels again. Frames with no AI label file are skipped and listed at the end.
+- **Merge** (toolbar, right of *Restore AI*): select polygons of the same class that overlap
+  (⌘+click adds to the selection) and click *Merge* to join them into one. One merge is one undo step.
+- **Distance (D):** click two points to measure between them in feet and inches (100 px = 1 ft).
+  Two-finger click or Esc clears it. It changes no labels.
+
+*Help › Keyboard Shortcuts* (F11) lists every shortcut.
+
 ### Check that SAM works
 
 1. Open a Results folder, press **M** (SAM tool), and click on a distress.
