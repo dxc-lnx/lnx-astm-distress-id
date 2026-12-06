@@ -9,9 +9,7 @@
 #include <QWidget>
 
 class QComboBox;
-class QCompleter;
 class QLabel;
-class QLineEdit;
 class QListWidget;
 class QListWidgetItem;
 class QProgressBar;
@@ -59,6 +57,7 @@ class FrameList : public QWidget {
   void delete_requested(int index);  // right-click > Delete frame...
 
  private:
+  bool eventFilter(QObject* watched, QEvent* event) override;
   void update_progress();
   void update_user_names();
   void on_activated(QListWidgetItem* item);
@@ -74,8 +73,7 @@ class FrameList : public QWidget {
 
   Session* session_ = nullptr;
   QComboBox* filter_box_;
-  QLineEdit* user_box_;
-  QCompleter* user_completer_;
+  QComboBox* user_box_;  // editable: lists every user in the project, or type a prefix
   QSet<int> class_filter_;
   QHash<const Frame*, ClassCache> class_cache_;
   QWidget* class_row_;

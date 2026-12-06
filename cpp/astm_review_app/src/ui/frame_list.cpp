@@ -4,8 +4,10 @@
 #include "core/label_io.h"
 #include "core/session.h"
 
+#include <QAbstractItemView>
 #include <QComboBox>
 #include <QCompleter>
+#include <QEvent>
 #include <QFile>
 #include <QFileInfo>
 #include <QHBoxLayout>
@@ -20,7 +22,7 @@
 #include <QPixmap>
 #include <QProgressBar>
 #include <QSet>
-#include <QStringListModel>
+#include <QSignalBlocker>
 #include <QTextStream>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -121,14 +123,18 @@ FrameList::FrameList(QWidget* parent) : QWidget(parent) {
     refresh();
     emit filter_changed(current_filter());
   });
-  user_box_ = new QLineEdit;
-  user_box_->setPlaceholderText(QStringLiteral("user…"));
+  // Editable combo: the dropdown lists every user saved in the project's frames; typing a prefix also works
+  user_box_ = new QComboBox;
+  user_box_->setEditable(true);
+  user_box_->setInsertPolicy(QComboBox::NoInsert);
   user_box_->setToolTip(QStringLiteral("Show only frames edited, reviewed or flagged by a user whose name starts with this"));
-  user_box_->setClearButtonEnabled(true);
-  user_completer_ = new QCompleter(new QStringListModel(this), this);
-  user_completer_->setCaseSensitivity(Qt::CaseInsensitive);
-  user_box_->setCompleter(user_completer_);
-  connect(user_box_, &QLineEdit::textChanged, this, [this] {
+  user_box_->lineEdit()->setPlaceholderText(QStringLiteral("user…"));
+  user_box_->lineEdit()->setClearButtonEnabled(true);
+  user_box_->lineEdit()->installEventFilter(this);
+  // Popup (not inline) completion, so typing a prefix doesn't silently expand the filter to a full name
+  user_box_->completer()->setCompletionMode(QCompleter::PopupCompletion);
+  user_box_->completer()->setCaseSensitivity(Qt::CaseInsensitive);
+  connect(user_box_, &QComboBox::editTextChanged, this, [this] {
     refresh();
     emit filter_changed(current_filter());
   });
@@ -177,7 +183,16 @@ FrameList::FrameList(QWidget* parent) : QWidget(parent) {
 
 QString FrameList::current_filter() const { return filter_box_->currentData().toString(); }
 
-QString FrameList::current_user() const { return user_box_->text().trimmed(); }
+QString FrameList::current_user() const { return user_box_->currentText().trimmed(); }
+
+// Clicking the user box's text area opens the full list of users, not only the arrow
+bool FrameList::eventFilter(QObject* watched, QEvent* event) {
+  if (watched == user_box_->lineEdit() && event->type() == QEvent::MouseButtonPress && user_box_->count() > 0 &&
+      !user_box_->view()->isVisible()) {
+    user_box_->showPopup();
+  }
+  return QWidget::eventFilter(watched, event);
+}
 
 void FrameList::set_filter(const QString& filter) { filter_box_->setCurrentIndex(kFilters.indexOf(filter)); }
 
@@ -321,8 +336,16 @@ void FrameList::update_user_names() {
     }
   }
   names.sort(Qt::CaseInsensitive);
-  auto* model = static_cast<QStringListModel*>(user_completer_->model());
-  if (model->stringList() != names) model->setStringList(names);
+  QStringList current;
+  for (int i = 0; i < user_box_->count(); ++i) current << user_box_->itemText(i);
+  if (current == names) return;
+  // Rebuild without touching the typed filter text or emitting change signals
+  const QString text = user_box_->currentText();
+  const QSignalBlocker block(user_box_);
+  user_box_->clear();
+  user_box_->addItems(names);
+  user_box_->setCurrentIndex(-1);
+  user_box_->setEditText(text);
 }
 
 void FrameList::on_activated(QListWidgetItem* item) {
