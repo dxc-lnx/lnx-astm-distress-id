@@ -1,0 +1,2 @@
+// Windows executable icon (Explorer, taskbar, Alt-Tab); regenerate with tools/make_icon.py
+IDI_ICON1 ICON "app.ico"

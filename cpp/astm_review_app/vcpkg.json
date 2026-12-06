@@ -1,0 +1,30 @@
+{
+  "name": "distress-review",
+  "version-string": "1.0",
+  "description": "C++ ASTM Distress Review app (Qt Widgets + OpenCV + ONNX Runtime SAM)",
+  "builtin-baseline": "c4ee5a52d77493324f8dd58747e9d9611202ed0e",
+  "dependencies": [
+    {
+      "name": "qtbase",
+      "default-features": false,
+      "features": [
+        "widgets",
+        "gui",
+        "png",
+        "jpeg",
+        "testlib",
+        "concurrent",
+        "windeployqt"
+      ]
+    },
+    {
+      "name": "opencv4",
+      "default-features": false,
+      "features": [
+        "jpeg",
+        "png",
+        "tiff"
+      ]
+    }
+  ]
+}
